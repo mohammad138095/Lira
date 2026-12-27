@@ -112,40 +112,62 @@ button.ev{display:grid;text-align:start;background:none;color:var(--ink);border-
 .wrow{margin:-2px 0 2px;display:grid;justify-items:center;gap:2px}button.wbtn{width:auto;background:none;border:0;padding:0 10px;font-size:11px;line-height:1.6;color:var(--mute);font-weight:bold}
 .wbar{width:100%;height:2px}.wrow .row{width:100%;margin:2px 0}.wrow .row input{padding:6px 10px;font-size:13px}.wrow .row button{padding:6px 12px;font-size:13px}
 .capbox{border-bottom:1px solid var(--line);padding:8px 0}.capbox .row button{width:auto}
+.modal{position:fixed;inset:0;z-index:20;background:#0009;backdrop-filter:blur(6px);display:flex;align-items:flex-end}.pop{background:var(--card);width:100%;max-width:480px;margin:auto auto 0;border-radius:28px 28px 0 0;padding:18px 18px 28px;max-height:92%;overflow:auto;box-sizing:border-box}
+.pop h2{font-size:22px;margin:0}.pop .cl{width:48px;height:48px;background:var(--line);color:var(--ink)}.pop label{display:block;color:var(--mute);margin:8px 0;flex:1}.pop input,.pop select,.pop textarea{background:var(--bg);margin-top:4px}
+.prio button{flex:1;padding:14px}.prio button[aria-pressed=true]{background:#f59e0b33;color:#f59e0b}.go,#add{background:var(--a);color:#06231f;padding:15px;margin-top:8px}
+#hist{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;direction:ltr}button.hm{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;color:var(--mute);padding:2px;font-weight:normal;font-size:11px}.hm i{width:70%;background:var(--line);border-radius:5px}.hm[aria-pressed=true]{color:var(--a)}.hm[aria-pressed=true] i{background:var(--a)}
+.tdbig{font-size:21px;font-weight:bold}button.cd.now{background:var(--a);color:#06231f}
+#tday{padding:10px 14px}#tday .tdbig{font-size:16px}#tday .m{font-size:12px}button.todaybtn{width:auto;padding:4px 14px;font-size:12px;border-radius:99px;margin-top:4px}
+.logrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}.logrow>b{white-space:nowrap}
+section[data-p="0"] .stats{grid-template-columns:repeat(3,1fr)}section[data-p="0"] .stats b{font-size:13px}
+.logrow>div:nth-child(2){flex:1}.logrow .badge{align-self:flex-start}.side{display:grid;justify-items:end;align-content:start;gap:4px;white-space:nowrap}
+[data-p="8"] section{padding:10px;margin-bottom:8px}.g7{gap:3px}#cw{margin:4px 0}button.cd{padding:1px 0;border-radius:9px;min-height:0;line-height:1.25}.cd b{font-size:12px}.cd .al{font-size:8px}.cd i{width:4px;height:4px}
+.calhead{margin:0}.calhead button{width:34px;height:34px;padding:0;font-size:18px}#ctitle{font-size:14px;line-height:1.4}.wrow{margin:-2px 0 0;gap:0}button.wbtn{font-size:10px;line-height:1.3}.legend{margin-top:6px;padding-top:6px;gap:8px;font-size:10px}
+.big4{grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}.big4 div{padding:6px 2px;border-radius:12px;text-align:center}.big4 b{font-size:17px}.big4 small{font-size:9px;line-height:1.4}.mchips{padding-bottom:6px;gap:5px}.mchips button{padding:4px 12px;font-size:12px}#cgrid button.cd:focus-visible{outline-width:2px}
 </style></head><body><header id="apphead"><div><h1 id="bar"></h1><div class="m" id="today"></div></div><div class="hb"><button type="button" id="sun" aria-label="حالت روشن یا تیره">☀</button><button type="button" id="dots" aria-label="بیشتر">⋮</button></div></header><main><div id="themes" data-p="7"></div>
 <section class="hero" data-p="0"><div class="m">باقی‌مانده‌ی پول شما</div><div class="big" id="bal"></div><div class="row m"><span id="inc"></span><span id="exp"></span></div></section>
-<section data-p="0"><h2>بودجه‌ی خوراک این هفته</h2><div class="bar"><i id="fill"></i></div><div id="wk" class="m"></div><div id="alert" role="alert"></div><div id="eco"></div>
+<section data-p="0"><h2>قیمت روز (تومان)</h2><div class="stats"><div><small>هر گرم طلای ۱۸</small><b id="pg"></b></div><div><small>هر دلار</small><b id="pd"></b></div><div><small>هر لیر</small><b id="pl"></b></div></div><div id="lv" class="m"></div><div id="pt" class="m" role="status"></div><button type="button" id="ref">🔄 به‌روزرسانی</button>
+<details><summary>وارد کردن دستی قیمت</summary><div class="row"><input id="mg" inputmode="decimal" placeholder="گرم طلا"><input id="ml" inputmode="decimal" placeholder="یک لیر"><input id="mu" inputmode="decimal" placeholder="یک دلار"><button type="button" id="mp">ثبت</button></div></details><small class="m">منبع قیمت: نرخ‌سنج</small></section>
+<section data-p="0"><h2>بودجه‌ی خوراک این هفته</h2><div class="bar"><i id="fill"></i></div><div id="wk" class="m"></div><div id="alert" role="alert"></div><div id="eco"></div><button type="button" id="goshop">🛒 لیست خرید</button>
 </section>
-<section data-p="1"><h2>ثبت تراکنش</h2>
-<div class="chips" id="types"></div><select id="type"><option value="e">خرج</option><option value="i">درآمد</option></select><select id="cat"></select><div class="chips" id="chips"></div>
-<div class="row"><input id="amt" inputmode="decimal" placeholder="مبلغ (لیر)"><input id="date" type="date"></div>
-<div class="row"><textarea id="note" rows="3" placeholder="دقیق بنویسید پول برای چه خرج شد؛ مثلاً: خرید بازی از استیم"></textarea></div><button id="add">ثبت</button><div id="err" style="color:var(--bad)"></div></section>
-<section data-p="2"><h2>این ماه (اول تا آخر ماه)</h2><div id="donut"></div><div class="stats" id="stats"></div><div id="cats"></div></section>
+
+<section data-p="2" hidden><div class="calhead"><button type="button" id="rp" aria-label="ماه قبل">›</button><b id="rtitle"></b><button type="button" id="rn" aria-label="ماه بعد">‹</button></div><div id="hist"></div></section>
+<section data-p="2"><h2>نمودار و آمار ماه</h2><div id="donut"></div><div class="stats" id="stats"></div><div id="cats"></div></section>
 <section data-p="2"><h2>💰 بودجه‌ی کلی ماه</h2><div id="gcaps"></div></section>
 <section data-p="2" hidden><h2>💡 بودجه‌ی پیشنهادی ماه</h2><div id="sug"></div></section>
-<section data-p="2"><h2>🧺 پرخریدترین خوراکی‌های ماه</h2><input type="month" id="fm"><div id="foods"></div></section>
+<section data-p="2"><h2>🧺 پرخریدترین خوراکی‌های ماه</h2><input type="month" id="fm" hidden><div id="foods"></div></section>
 
 <section data-p="2"><h2>کجا زیاده‌روی شده و چطور ذخیره کنیم</h2><div id="tips"></div></section>
 <section data-p="2"><h2>پیشنهاد بر اساس توضیحات شما</h2><div id="advice"></div></section>
 <section data-p="2"><h2>بزرگ‌ترین خرج‌ها و خریدهای تکراری</h2><div id="top"></div></section>
 <section data-p="2"><h2>خرج ۷ روز اخیر</h2><svg id="chart" viewBox="0 0 280 120" width="100%" direction="ltr"></svg></section>
-<section data-p="3"><h2>تراکنش‌ها</h2><div id="list"></div></section>
+<section data-p="3"><h2>جزئیات تراکنش‌ها</h2><div id="list"></div></section>
 <section data-p="4" hidden><h2>دسته‌بندی‌ها</h2><div class="chips seg" id="mtypes"></div><div id="mlist"></div><button type="button" id="new">+ دسته‌ی جدید</button></section>
 <section data-p="4" id="editor" hidden><h2 id="etitle"></h2><input id="newcat" maxlength="20" placeholder="نام دسته"><div class="chips" id="icons"></div><div class="row"><button type="button" id="ok">ذخیره</button><button type="button" id="cancel" class="x">انصراف</button></div><div id="caterr" style="color:var(--bad)" role="alert"></div></section><section data-p="5" hidden class="sum"><div id="ring"><span id="pct"></span></div><div><b id="left"></b><div class="m" id="donec"></div></div></section>
 <div data-p="5" hidden><div class="chips" id="tcats"></div><div class="seg2" id="tstate"></div>
-<section id="tform" hidden><input id="td" placeholder="عنوان کار"><input id="tn" placeholder="توضیح (اختیاری)"><div class="row"><select id="tc"><option>شخصی</option><option>کاری</option><option>خرید</option><option>سلامتی</option></select><select id="tp"><option>متوسط</option><option>مهم</option><option>کم</option></select></div><button type="button" id="tdadd">ذخیره‌ی کار</button></section><div id="todo"></div></div>
+<div id="todo"></div></div>
 <section data-p="5" hidden><h2>📝 یادداشت</h2><textarea id="memo" rows="5" placeholder="خودکار ذخیره می‌شود"></textarea></section>
 <section data-p="6" hidden><h2>🥇 طلای ۱۸ عیار من</h2><input id="gr" inputmode="decimal" placeholder="مقدار طلا به گرم"><div class="big" id="gv"></div></section>
-<section data-p="6" hidden><h2>قیمت روز (تومان)</h2><div class="stats"><div><small>هر گرم طلای ۱۸</small><b id="pg"></b></div><div><small>هر دلار</small><b id="pd"></b></div><div><small>هر لیر</small><b id="pl"></b></div></div><div id="lv" class="m"></div><div id="pt" class="m" role="status"></div><button type="button" id="ref">🔄 به‌روزرسانی</button>
-<details><summary>وارد کردن دستی قیمت</summary><div class="row"><input id="mg" inputmode="decimal" placeholder="گرم طلا"><input id="ml" inputmode="decimal" placeholder="یک لیر"><button type="button" id="mp">ثبت</button></div></details><small class="m">منبع قیمت: نرخ‌سنج</small></section>
+<section data-p="6" hidden><h2>💵 دلار من</h2><input id="usd" inputmode="decimal" placeholder="مقدار دلار"><div class="big" id="uv"></div></section>
+<section data-p="6" hidden><h2>کل سرمایه (طلا + دلار + لیر)</h2><div class="big" id="all"></div></section>
+
 <section data-p="7" hidden><h2>ℹ️ اطلاعات برنامه</h2><div id="info"></div></section>
 <section data-p="7" hidden><h2>پشتیبان‌گیری و بازیابی</h2><div class="row"><button type="button" id="bk">دانلود فایل</button><button type="button" id="cp">کپی متن</button></div><textarea id="bt" rows="3" placeholder="متن پشتیبان را اینجا بچسبانید"></textarea><button type="button" id="rt">بازیابی از متن</button><label class="m">یا از فایل<input type="file" id="rs" accept=".json"></label><div id="bm" role="status"></div></section>
-<section data-p="7" hidden><h2>پاک کردن همه چیز</h2><button type="button" id="wipe">حذف کل اطلاعات</button></section><div data-p="8" hidden><div class="stats big4" id="ystats"></div><div class="mchips" id="mchips"></div>
-<section><div class="calhead"><button type="button" id="cp1" aria-label="ماه قبل">›</button><b id="ctitle"></b><button type="button" id="cn1" aria-label="ماه بعد">‹</button></div><div class="g7" id="cw"></div><div class="g7" id="cgrid"></div><div class="legend"><span style="--c:#f87171">تعطیل رسمی</span><span style="--c:#fbbf24">نیم‌روز</span><span style="--c:#64748b">آخر هفته</span><span style="--c:#2dd4bf">دارای کار</span></div></section>
+<section data-p="7" hidden><h2>پاک کردن همه چیز</h2><button type="button" id="wipe">حذف کل اطلاعات</button></section><div data-p="8" hidden><section id="tday"></section><div class="stats big4" id="ystats"></div><div class="mchips" id="mchips"></div>
+<section><div class="calhead"><button type="button" id="cp1" aria-label="ماه قبل">›</button><b id="ctitle"></b><button type="button" id="cn1" aria-label="ماه بعد">‹</button></div><div class="g7" id="cw"></div><div class="g7" id="cgrid"></div><div class="legend"><span style="--c:#f87171">تعطیل رسمی</span><span style="--c:#fbbf24">نیم‌روز</span><span style="--c:#fca5a5">آخر هفته</span><span style="--c:#2dd4bf">دارای کار</span></div></section>
 <section id="detail"></section>
 <input type="month" id="mon" hidden>
 <section><h2>بودجه‌ی اضافه‌ی تعطیلات</h2><div class="row"><input id="xw" inputmode="decimal" placeholder="هر روز آخر هفته"><input id="xh" inputmode="decimal" placeholder="هر تعطیل رسمی"></div><button type="button" id="xs">ذخیره</button></section>
-<section><h2>تعطیلات رسمی ترکیه ۲۰۲۷</h2><div id="clist"></div></section></div></main><button type="button" id="fab"></button><div id="sheet" hidden></div><nav id="nav"></nav><script>
+<section><h2>تعطیلات رسمی ترکیه ۲۰۲۷</h2><div id="clist" class="hgrid"></div></section></div><section data-p="9" hidden><div id="shsum"></div></section>
+<section data-p="9" hidden><h2>🧾 اسکن رسید (Fiş)</h2><label class="m">عکس صاف و روشن از رسید<input type="file" id="ocf" accept="image/*"></label><div id="ocs" class="m" role="status"></div>
+<details><summary>یا متن رسید را بچسبانید</summary><textarea id="oct" rows="4" dir="ltr"></textarea><button type="button" id="ocp">خواندن متن</button></details><div id="ocl"></div><button type="button" id="ocadd" hidden>افزودن به لیست خرید</button></section>
+<section data-p="9" hidden><h2>افزودن به لیست</h2><div class="row"><input id="shn" list="shdl" placeholder="مثلاً yumurta یا نان"><input id="shq" inputmode="decimal" placeholder="مقدار" style="max-width:70px"><select id="shu" aria-label="واحد" style="max-width:90px"><option>عدد</option><option>کیلو</option><option>گرم</option></select></div><datalist id="shdl"></datalist><button type="button" id="shadd">افزودن</button><div class="chips" id="shfav"></div></section>
+<section data-p="9" hidden><h2>لیست من</h2><div id="shlist"></div><label class="m">فروشگاه<select id="shst"><option>BİM</option><option>A101</option><option>ŞOK</option><option>Migros</option><option>دیگر</option></select></label><button type="button" id="shbuy">✅ ثبت خرید تیک‌خورده‌ها</button><div id="shmsg" role="status"></div></section>
+<section data-p="9" hidden><h2>📈 تاریخچه‌ی قیمت</h2><div id="shhist"></div></section></main><div class="modal" id="mtask" hidden><div class="pop"><div class="row"><h2>کار جدید</h2><button type="button" class="cl" aria-label="بستن">✕</button></div><label>عنوان کار<input id="td" placeholder="مثلاً: خرید نان، تماس با دکتر، ورزش…"></label><label>توضیح کوتاه (اختیاری)<input id="tn" placeholder="جزئیات بیشتر…"></label><label>تاریخ (اختیاری، برای نمایش در تقویم)<input type="date" id="tdt"></label>
+<div class="row"><label>ساعت (اختیاری)<input type="time" id="ttm"></label><label>دسته‌بندی<select id="tc"><option>شخصی</option><option>کاری</option><option>خرید</option><option>سلامتی</option></select></label></div><span class="m">اولویت</span><div class="chips prio" id="prio"></div><input id="tp" hidden><button type="button" id="tdadd" class="go">ثبت کار</button></div></div><div class="modal" id="mtx" hidden><div class="pop"><div class="row"><h2>تراکنش جدید</h2><button type="button" class="cl" aria-label="بستن">✕</button></div>
+<div class="chips" id="types"></div><select id="type"><option value="e">خرج</option><option value="i">درآمد</option></select><select id="cat"></select><div class="chips" id="chips"></div>
+<div class="row"><input id="amt" inputmode="decimal" placeholder="مبلغ (لیر)"><input id="date" type="date" aria-label="تاریخ"><input id="time" type="time" aria-label="ساعت"></div>
+<div class="row"><textarea id="note" rows="3" placeholder="دقیق بنویسید پول برای چه خرج شد؛ مثلاً: خرید بازی از استیم"></textarea></div><button id="add">ثبت</button><div id="err" style="color:var(--bad)"></div></div></div><button type="button" id="fab"></button><div id="sheet" hidden></div><nav id="nav"></nav><script>
 const $=id=>document.getElementById(id);
 const C={e:['خوراک','حمل‌ونقل','اجاره','قبض','خرید','سلامت','تفریح','بازی','کافه و رستوران','آبجو و نوشیدنی','تنقلات','پوشاک','آموزش','سایر'],i:['حقوق','کمک خانواده','کار آزاد','سایر']};
 const COL=['#e8457c','#f59e0b','#7c5cff','#2f8fff','#ff6b4a','#c04bd1','#00a8d6','#a9745b','#8a8a9a'];
@@ -162,12 +184,18 @@ function chips(box,items,cur,pick){box.replaceChildren(...items.map(([v,label])=
 function form(){chips($('types'),[['e','خرج'],['i','درآمد']],$('type').value,v=>{$('type').value=v;fillCats()});
  chips($('chips'),C[$('type').value].map(c=>[c,(IC[c]||'🏷️')+' '+c]),$('cat').value,v=>{$('cat').value=v;form()})}
 const fillCats=()=>{$('cat').replaceChildren(...C[$('type').value].map(c=>el('option',c)));form()};
-const PG=[['🏠','خانه'],['➕','ثبت'],['📊','گزارش'],['🧾','تاریخچه'],['🗂️','دسته‌ها'],['☑️','کارها'],['🥇','سرمایه'],['⚙️','تنظیمات'],['📅','تقویم ۲۰۲۷']];
+const PG=[['🏠','خانه'],['➕','ثبت'],['📊','گزارش'],['🧾','تراکنش‌ها'],['🗂️','دسته‌ها'],['☑️','کارها'],['🥇','سرمایه'],['⚙️','تنظیمات'],['📅','تقویم ۲۰۲۷'],['🛒','لیست خرید']];
 let cur=0;
 function item(i,n){const b=el('button','');b.type='button';b.append(el('span',PG[i][0],'ni'),el('span',PG[i][1]));b.setAttribute('aria-pressed',i===n);b.onclick=()=>tab(i);return b}
-function tab(n){cur=n;$('nav').replaceChildren(...[0,5,8,2].map(i=>item(i,n)));$('sheet').replaceChildren(...[3,4,6,7].map(i=>item(i,n)));$('sheet').hidden=true;$('bar').textContent=n==0?'امروز':n==8?'تقویم ۲۰۲۷ ترکیه':PG[n][1];$('today').textContent=n==8?'تعطیلات رسمی و آخر هفته':alt(ago(0),'persian',{weekday:'long',day:'numeric',month:'long'});
- $('fab').textContent=n==5?'＋ کار جدید':'＋ تراکنش جدید';$('fab').hidden=![0,2,3,5].includes(n);
- document.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!=n||x.id=='editor');armed='';scrollTo(0,0);if(n==6)prices();if(n==6||n==7)money();if(n==8)cal()}
+const openM=id=>{$(id).hidden=false};
+const closeM=()=>{$('mtx').hidden=$('mtask').hidden=true};
+
+function prio(v){$('tp').value=v;chips($('prio'),['پایین','متوسط','بالا'].map(x=>[x,x]),v,prio)}
+function newTask(d){$('td').value=$('tn').value=$('ttm').value='';$('tdt').value=d||'';prio('متوسط');openM('mtask')}
+function newTx(){$('date').value=ago(0);$('time').value=new Date().toTimeString().slice(0,5);$('err').textContent='';openM('mtx')}
+function tab(n){if(n==1){newTx();return}closeM();cur=n;$('nav').replaceChildren(...[0,5,8,2].map(i=>item(i,n)));$('sheet').replaceChildren(...[9,3,4,6,7].map(i=>item(i,n)));$('sheet').hidden=true;$('bar').textContent=n==0?'امروز':n==8?'تقویم ۲۰۲۷ ترکیه':PG[n][1];$('today').textContent=n==8?'تعطیلات رسمی و آخر هفته':alt(ago(0),'persian',{weekday:'long',day:'numeric',month:'long'});
+ $('fab').textContent=n==5?'＋ کار جدید':n==2?'🧾 جزئیات تراکنش':'＋ تراکنش جدید';$('fab').hidden=![0,2,3,5].includes(n);
+ document.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!=n||x.id=='editor');armed='';scrollTo(0,0);if(n==0||n==6)prices();if(n==0||n==6||n==7)money();if(n==8)cal();if(n==9)shopR()}
 const FOOD=['خوراک'];
 const SNACK=/تنقلات|پفک|چیپس|شکلات|بیسکو[یئ]ت|کیک|آدامس|پاستیل|بستنی|نوشابه|çikolata|cips|bisküvi|gofret|dondurma|chocolate|chips/i;
 const STAPLE=/روغن|برنج|نان|گوشت|مرغ|تخم|شیر |پنیر|سبزی|ekmek|pirinç|tavuk/i;
@@ -182,13 +210,21 @@ function advise(m){const h={},mixed=[];m.forEach(t=>{let i=-1;
  if(i!==-1)(h[i]=h[i]||[]).push(t)});
  const R={...RULES,s:[0,'🍫 تنقلات','کمتر بخرید و با فهرست خرید، تنقلات را محدود کنید.']};
  const out=Object.entries(h).sort((a,b)=>sum(b[1])-sum(a[1])).map(([i,x])=>{const d=el('div','','tip'),v=sum(x);d.append(el('b',`${R[i][1]}: ${tl(v)} در ${x.length} خرج`),el('div',x.slice(-3).map(t=>'«'+(t.n||t.c)+'»').join('، '),'m'),el('div',R[i][2]),el('div',`با ۲۰٪ کاهش، حدود ${tl(Math.round(v*.2))} ذخیره می‌شود.`,'m'));return d});
+ const used=new Set([...Object.values(h).flat(),...mixed]),rest={};m.filter(t=>t.n&&!used.has(t)).forEach(t=>(rest[t.c]=rest[t.c]||[]).push(t));
+ Object.entries(rest).sort((a,b)=>sum(b[1])-sum(a[1])).forEach(([c,x])=>{const d=el('div','','tip'),v=sum(x),need=['خوراک','اجاره','قبض','سلامت'].includes(c);d.append(el('b',`${IC[c]||'🏷️'} ${c}: ${tl(v)} در ${x.length} خرج`),el('div',x.slice(-3).map(t=>'«'+t.n+'»').join('، '),'m'),el('div',need?'خرج ضروری است؛ پیش از خرید قیمت‌ها را مقایسه کنید.':TIP[c]||'پیش از خرید بعدی بررسی کنید واقعاً لازم است.'));if(!need)d.append(el('div',`با ۲۰٪ کاهش، حدود ${tl(Math.round(v*.2))} ذخیره می‌شود.`,'m'));out.push(d)});
  mixed.forEach(t=>out.push(el('div','«'+t.n+'» هم تنقلات دارد و هم مواد اصلی. تنقلات را جدا ثبت کنید تا مبلغش دقیق حساب شود.','tip')));
- $('advice').replaceChildren(...(out.length?out:[el('div','در توضیح خرج‌ها از کلمه‌هایی مثل بازی، سینما، اشتراک یا تاکسی استفاده کنید تا پیشنهاد ببینید.','m')]))}
+ $('advice').replaceChildren(...(out.length?out:[el('div','برای این ماه خرجی با توضیح ثبت نشده است.','m')]))}
 const TIP={'تنقلات':'پفک، شکلات و بیسکویت را کمتر بخرید و یک سقف هفتگی برایشان بگذارید.','بازی':'سقف ماهانه برای بازی بگذارید.','آبجو و نوشیدنی':'تعداد دفعات خرید آبجو و نوشیدنی را کم کنید یا سقف هفتگی بگذارید.','کافه و رستوران':'کمتر بیرون غذا بخورید و چند وعده در خانه آماده کنید.','تفریح':'کمتر بیرون بروید و یک یا دو برنامه‌ی رایگان جایگزین کنید.','خوراک':'با فهرست خرید بروید و غذای چند روز را یکجا بپزید.','خرید':'برای خرید غیرضروری ۴۸ ساعت صبر کنید.','حمل‌ونقل':'تاکسی را کمتر و کارت حمل‌ونقل عمومی را بیشتر استفاده کنید.','قبض':'مصرف برق و گاز و طرح موبایل و اینترنت را بازبینی کنید.'};
+let rm='';
+const stepM=(k,n)=>{const d=new Date(k+'-15T12:00');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)};
+const mLabel=k=>MN[+k.slice(5)-1]+' '+k.slice(0,4);
+function monthNav(ym,E){$('rtitle').textContent=mLabel(ym);$('rp').onclick=()=>{rm=stepM(ym,-1);draw()};$('rn').onclick=()=>{rm=stepM(ym,1);draw()};$('rn').disabled=ym>=ago(0).slice(0,7);
+ const ks=[5,4,3,2,1,0].map(n=>stepM(ym,-n)),v=ks.map(k=>sum(E.filter(t=>t.d.slice(0,7)==k))),max=Math.max(1,...v);
+ $('hist').replaceChildren(...ks.map((k,i)=>{const b=el('button','','hm'),bar=el('i','');b.type='button';bar.style.height=(v[i]/max*60+3)+'px';b.append(el('small',v[i]?(v[i]/100).toLocaleString('tr-TR',{maximumFractionDigits:0}):'–'),bar,el('small',MN[+k.slice(5)-1].split(' ')[0]));b.setAttribute('aria-pressed',k==ym);b.onclick=()=>{rm=k;draw()};return b}))}
 function report(E,I){
- const ym=ago(0).slice(0,7),pm=addDays(ym+'-01',-1).slice(0,7),inM=(t,k)=>t.d.slice(0,7)==k,m=E.filter(t=>inM(t,ym)),prev=E.filter(t=>inM(t,pm)),total=sum(m),before=sum(prev),inc=sum(I.filter(t=>inM(t,ym)));
+ const ym=rm||ago(0).slice(0,7),pm=addDays(ym+'-01',-1).slice(0,7),inM=(t,k)=>t.d.slice(0,7)==k,m=E.filter(t=>inM(t,ym)),prev=E.filter(t=>inM(t,pm)),total=sum(m),before=sum(prev),inc=sum(I.filter(t=>inM(t,ym)));
  const stat=(k,v)=>{const d=el('div','');d.append(el('small',k,'m'),el('b',v));return d};
- $('stats').replaceChildren(stat('کل خرج',tl(total)),stat('میانگین روزانه',tl(Math.round(total/+ago(0).slice(8)))),stat('نسبت به ماه قبل',before?(total>=before?'▲ ':'▼ ')+Math.round(Math.abs(total-before)/before*100)+'٪':'داده کافی نیست'),stat('درآمد منهای خرج',tl(inc-total)));
+ $('stats').replaceChildren(stat('کل خرج',tl(total)),stat('میانگین روزانه',tl(Math.round(total/(ym==ago(0).slice(0,7)?+ago(0).slice(8):+addDays(addDays(ym+'-28',7).slice(0,7)+'-01',-1).slice(8))))),stat('نسبت به ماه قبل',before?(total>=before?'▲ ':'▼ ')+Math.round(Math.abs(total-before)/before*100)+'٪':'داده کافی نیست'),stat('درآمد منهای خرج',tl(inc-total)));
  const g=[...new Set(m.map(t=>t.c))].map(c=>{const x=m.filter(t=>t.c==c);return{c,v:sum(x),n:x.length,old:sum(prev.filter(t=>t.c==c))}}).sort((a,b)=>b.v-a.v);
  let at=0;const stops=g.map((x,i)=>`${COL[i%COL.length]} ${at}% ${at+=x.v/total*100}%`);
  $('donut').style.background=g.length?`conic-gradient(${stops})`:'var(--line)';
@@ -198,7 +234,7 @@ function report(E,I){
   if(!up&&!big&&!want)return;const why=up?`${Math.round((x.v/x.old-1)*100)}٪ بیشتر از ماه قبل`:`${Math.round(x.v/total*100)}٪ کل خرج`;
   const d=el('div','','tip');d.append(el('b',`${IC[x.c]||'🏷️'} ${x.c}: ${why}`),el('div',TIP[x.c]||'برای این دسته یک سقف ماهانه تعیین کنید.'),el('div',`با ۲۰٪ کاهش، حدود ${tl(Math.round(x.v*.2))} در ماه ذخیره می‌شود.`,'m'));return d}).filter(Boolean);
  $('tips').replaceChildren(...(tips.length?tips:[el('div',m.length?'فعلاً زیاده‌روی مشخصی دیده نمی‌شود.':'بعد از ثبت خرج‌ها، پیشنهادها اینجا می‌آیند.','m')]));
- advise(m);foods();caps();setTimeout(suggest);
+ $('fm').value=ym;monthNav(ym,E);advise(m);foods();caps();setTimeout(suggest);
  const notes={};m.forEach(t=>{if(t.n)(notes[t.n]=notes[t.n]||[]).push(t)});
  const line=(k,v)=>{const r=el('div','','row');r.append(el('span',k),el('b',v));return r};
  $('top').replaceChildren(...[...m].sort((a,b)=>b.a-a.a).slice(0,3).map(t=>line(`${t.n||t.c} (${t.d})`,tl(t.a))),...Object.entries(notes).filter(x=>x[1].length>1).sort((a,b)=>sum(b[1])-sum(a[1])).slice(0,3).map(([n,x])=>line(`🔁 ${n}، ${x.length} بار`,tl(sum(x)))));
@@ -228,7 +264,7 @@ const EATS=['خوراک','تنقلات'];
 const groupOf=c=>EATS.includes(c)?'_food':'_other';
 const GN={_food:'🍲 خوراک و خوراکی',_other:'🛍️ سایر خرج‌ها'};
 const monthSpent=(c,k)=>sum(S.tx.filter(t=>t.t=='e'&&(GN[c]?groupOf(t.c)==c:t.c==c)&&t.d.slice(0,7)==k));
-function caps(){const make=c=>{const box=el('div','','capbox'),lim=S.caps?.[c]||0,v=monthSpent(c,ago(0).slice(0,7)),r=lim?v/lim:0,col=r>=1?'var(--bad)':r>=.8?'var(--warn)':'var(--a)';
+function caps(){const make=c=>{const box=el('div','','capbox'),lim=S.caps?.[c]||0,v=monthSpent(c,rm||ago(0).slice(0,7)),r=lim?v/lim:0,col=r>=1?'var(--bad)':r>=.8?'var(--warn)':'var(--a)';
  const bar=el('div','','bar'),f=el('i','');f.style.cssText=`width:${Math.min(r,1)*100}%;background:${col}`;bar.append(f);
  const inp=el('input',''),ok=el('button','ذخیره'),line=el('div','','row');inp.inputMode='decimal';inp.placeholder='سقف (لیر)';inp.value=lim?lim/100:'';ok.type='button';
  ok.onclick=()=>{const n=num(inp.value||'0');if(!(n>=0))return;S.caps={...S.caps,[c]:n};store();draw()};line.append(inp,ok);
@@ -272,10 +308,14 @@ function draw(){
   el('small','اول موجودی خانه را ببینید و در فروشگاه‌های ارزان مثل BİM، A101 و ŞOK قیمت‌ها را مقایسه کنید.','m')]:[]));
  const days=[6,5,4,3,2,1,0].map(n=>{const d=ago(n);return[d,sum(E.filter(t=>t.d==d))]}),max=Math.max(1,...days.map(x=>x[1]));
  $('chart').innerHTML=days.map(([d,v],i)=>{const h=v/max*80,x=i*40+8;return`<rect x="${x}" y="${100-h}" width="24" height="${h}" rx="4" fill="var(--main)"/><g fill="var(--ink)" font-size="9" text-anchor="middle"><text x="${x+12}" y="${95-h}">${v?Math.round(v/100):''}</text><text x="${x+12}" y="114">${d.slice(8)}/${d.slice(5,7)}</text></g>`}).join('');
- $('list').replaceChildren(...(S.tx.length?[...S.tx].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).map(t=>{const row=el('div','','row'),b=el('button','حذف','x');
-  b.onclick=()=>{if(b.textContent=='حذف'){b.textContent='مطمئنید؟';return}S.tx=S.tx.filter(x=>x!==t);store();draw()};
-  const info=el('div',`${t.c}${t.n?' ('+t.n+')':''}`);info.append(el('div',t.d,'m'));
-  row.append(el('span',IC[t.c]||'🏷️','ic'),info,el('b',(t.t=='e'?'خرج ':'درآمد ')+tl(t.a)),b);return row}):[el('div','اولین درآمد یا خرج خود را ثبت کنید.','m')]));
+ const timeOf=t=>t.h||new Date(t.id).toTimeString().slice(0,5),out=[];let month='';
+ [...S.tx].sort((a,b)=>(b.d+timeOf(b)).localeCompare(a.d+timeOf(a))).forEach(t=>{
+  if(t.d.slice(0,7)!=month){month=t.d.slice(0,7);out.push(el('h2',MN[+month.slice(5)-1]+' '+month.slice(0,4)))}
+  const row=el('div','','logrow'),info=el('div',''),side=el('div','','side'),v=el('b',(t.t=='e'?'− ':'＋ ')+tl(t.a)),x=el('button','🗑 حذف','x');x.type='button';v.style.color=t.t=='e'?'var(--bad)':'var(--a)';
+  x.onclick=()=>{if(x.textContent!='مطمئنید؟'){x.textContent='مطمئنید؟';return}S.tx=S.tx.filter(y=>y!==t);store();draw()};
+  info.append(el('b',`${IC[t.c]||'🏷️'} ${t.c}`),el('div',t.n||'بدون توضیح','m'),el('small',`${new Date(t.d+'T12:00').toLocaleDateString('fa-IR-u-ca-gregory',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ساعت ${timeOf(t)}`,'m'));
+  side.append(v,x);row.append(el('span',t.t=='e'?'خرج':'درآمد','badge'),info,side);out.push(row)});
+ $('list').replaceChildren(...(out.length?out:[el('div','هنوز تراکنشی ثبت نشده است.','m')]));
 }
 $('add').onclick=()=>{const a=num($('amt').value);if(!(a>0)){$('err').textContent='مبلغ را درست وارد کنید.';return}
  const d=$('date').value||ago(0),mon=monOf(d),end=addDays(mon,6),cap=weekCap(mon);
@@ -284,9 +324,9 @@ $('add').onclick=()=>{const a=num($('amt').value);if(!(a>0)){$('err').textConten
   if(used+a>lim){$('err').textContent='⛔ ثبت نشد: سقف ماهانه‌ی «'+(GN[k]||k)+'» '+tl(lim)+' است و فقط '+tl(Math.max(0,lim-used))+' باقی مانده.';return}}
  if($('type').value=='e'&&cap&&EATS.includes(cc)){const w=spentW(mon);
   if(w+a>cap){$('err').textContent='⛔ ثبت نشد: سقف هفتگی خوراک '+tl(cap)+' است و فقط '+tl(Math.max(0,cap-w))+' باقی مانده.';return}}
- $('err').textContent='';S.tx.push({id:Date.now(),t:$('type').value,c:$('cat').value,a,d:$('date').value||ago(0),n:$('note').value.trim()});
+ $('err').textContent='';S.tx.push({id:Date.now(),t:$('type').value,c:$('cat').value,a,d:$('date').value||ago(0),h:$('time').value||new Date().toTimeString().slice(0,5),n:$('note').value.trim()});
  $('amt').value=$('note').value='';store();draw();
- if($('type').value=='e'&&$('alert').textContent)tab(0);else tab(3)};
+ closeM();if(cur==8)cal()};
 $('mon').onchange=()=>weeks();
 const BASE={e:[...C.e],i:[...C.i]},BIC={...IC};
 function merge(){for(const k of ['e','i'])C[k]=[...new Set([...BASE[k],...(S.custom?.[k]||[])])].filter(c=>!(S.del?.[k]||[]).includes(c));Object.assign(IC,BIC,S.icons)}
@@ -321,9 +361,10 @@ function lists(){const all=S.todo||[],dn=all.filter(t=>t.done).length,pc=all.len
  const l=all.filter(t=>(tcat=='همه'||(t.cat||'شخصی')==tcat)&&(tst=='همه'||t.done==(tst=='انجام‌شده')));
  $('todo').replaceChildren(...(l.length?l.map(t=>{const r=el('div','','task'+(t.done?' dn':'')),ok=el('button',t.done?'✓':'','ck'),body=el('div',''),tg=el('div','','tags'),x=el('button',tarm==t.id?'حذف؟':'🗑','x');ok.type=x.type='button';ok.setAttribute('aria-label','انجام شد');x.setAttribute('aria-label','حذف');
   ok.onclick=()=>{t.done=!t.done;store();lists()};x.onclick=()=>{if(tarm!=t.id){tarm=t.id;lists();return}S.todo=S.todo.filter(y=>y!==t);store();lists()};
-  tg.append(el('span',t.pri||'متوسط','pri'),el('span',t.cat||'شخصی'));body.append(el('b',t.text),el('div',[t.note,t.date&&'📅 '+t.date].filter(Boolean).join(' · '),'m'),tg);r.append(ok,body,x);return r}):[el('div','کاری در این فهرست نیست.','m')]))}
-$('tdadd').onclick=()=>{const v=$('td').value.trim();if(!v)return;S.todo=[...(S.todo||[]),{id:Date.now(),text:v,note:$('tn').value.trim(),cat:$('tc').value||'شخصی',pri:$('tp').value||'متوسط',done:false,date:tdate}];tdate='';$('td').value=$('tn').value='';$('tform').hidden=true;store();lists()};
-$('fab').onclick=()=>{if(cur==5){$('tform').hidden=false;$('td').focus?.();$('tform').scrollIntoView({block:'center'})}else tab(1)};
+  tg.append(el('span',t.pri||'متوسط','pri'),el('span',t.cat||'شخصی'));body.append(el('b',t.text),el('div',[t.note,t.date&&'📅 '+t.date,t.time&&'⏰ '+t.time].filter(Boolean).join(' · '),'m'),tg);r.append(ok,body,x);return r}):[el('div','کاری در این فهرست نیست.','m')]))}
+$('tdadd').onclick=()=>{const v=$('td').value.trim();if(!v){$('td').focus?.();return}S.todo=[...(S.todo||[]),{id:Date.now(),text:v,note:$('tn').value.trim(),cat:$('tc').value||'شخصی',pri:$('tp').value||'متوسط',done:false,date:$('tdt').value,time:$('ttm').value}];store();closeM();lists();if(cur==8)cal()};
+document.querySelectorAll('.cl').forEach(x=>x.onclick=closeM);
+$('fab').onclick=()=>{if(cur==5)newTask('');else if(cur==2)tab(3);else newTx()};
 $('dots').onclick=()=>{$('sheet').hidden=!$('sheet').hidden};
 // calendar
 const YM=['2026-12',...Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'))];
@@ -340,17 +381,21 @@ function detail(){const d=csel,h=HOL[d],hf=HALF[d],box=$('detail'),badge=el('spa
  const x=(isWe(d)||h)&&Math.max(h?S.xh||0:0,isWe(d)?S.xw||0:0);if(x)k.push(el('div','بودجه‌ی اضافه‌ی این روز: '+tl(x),'m'));
  S.tx.filter(t=>t.d==d).forEach(t=>k.push(el('div',`${IC[t.c]||'🏷️'} ${t.c}: ${t.t=='e'?'خرج':'درآمد'} ${tl(t.a)}`)));
  (S.todo||[]).filter(t=>t.date==d).forEach(t=>k.push(el('div',`${t.done?'✓':'○'} ${t.text}`)));
- const add=el('button','＋ افزودن کار برای این روز','addday');add.type='button';add.onclick=()=>{tdate=d;tab(5);$('tform').hidden=false};k.push(add);box.replaceChildren(...k)}
-function cal(){const ym=YM[cm],y=ym.slice(0,4),mi=+ym.slice(5)-1,first=ym+'-01',lead=(new Date(first+'T12:00').getDay()+6)%7,len=new Date(+y,mi+1,0).getDate();
+ const add=el('button','＋ افزودن کار برای این روز','addday');add.type='button';add.onclick=()=>newTask(d);k.push(add);box.replaceChildren(...k)}
+function todayCard(){const d=ago(0),b=el('button','📍 امروز','todaybtn');b.type='button';b.onclick=()=>{cm=Math.max(0,YM.indexOf(d.slice(0,7)));csel=d;cal()};
+ $('tday').replaceChildren(el('small','امروز','m'),el('div',long(d),'tdbig'),el('div',`${alt(d,'persian',{day:'numeric',month:'long'})} · ${alt(d,'islamic-umalqura',{day:'numeric',month:'long'})}`,'m'),...(HOL[d]?[el('div',HOL[d],'m')]:[]),b)}
+function cal(){todayCard();const ym=YM[cm],y=ym.slice(0,4),mi=+ym.slice(5)-1,first=ym+'-01',lead=(new Date(first+'T12:00').getDay()+6)%7,len=new Date(+y,mi+1,0).getDate();
  if(csel.slice(0,7)!=ym)csel=first;
  chips($('mchips'),YM.map((v,i)=>[i,FA[+v.slice(5)-1]+(i?'':' ۲۶')]),cm,v=>{cm=v;cal()});
  $('ctitle').replaceChildren(el('span',FA[mi]+' '+(+y).toLocaleString('fa-IR',{useGrouping:false})),el('small',TR[mi]+' '+y,'m'));
  $('cw').replaceChildren(...[['د','Pzt'],['س','Sal'],['چ','Çar'],['پ','Per'],['ج','Cum'],['ش','Cmt'],['ی','Paz']].map(([a,t],i)=>{const e=el('span',a,i>4?'wk':'');e.append(el('small',t));return e}));
  let cells=Array.from({length:lead},()=>el('span',''));
- for(let i=0;i<len;i++){const d=addDays(first,i),c=el('button','','cd'+(isWe(d)?' we':'')+(HOL[d]?' hol':'')+(HALF[d]?' half':'')+((S.todo||[]).some(t=>t.date==d)?' has':'')+(d==csel?' sel':''));c.type='button';
+ for(let i=0;i<len;i++){const d=addDays(first,i),c=el('button','','cd'+(isWe(d)?' we':'')+(HOL[d]?' hol':'')+(HALF[d]?' half':'')+((S.todo||[]).some(t=>t.date==d)?' has':'')+(d==csel?' sel':'')+(d==ago(0)?' now':''));c.type='button';
   c.append(el('b',fn(i+1)),el('small',alt(d,'persian',{day:'numeric'})+' · '+alt(d,'islamic-umalqura',{day:'numeric'}),'al'),el('i',''));c.onclick=()=>{csel=d;cal()};cells.push(c);if((lead+i)%7==6||i==len-1){while(cells.length%8!=7&&i==len-1&&(lead+i)%7!=6&&cells.filter(x=>x.className!='wrow').length%7)cells.push(el('span',''));cells.push(weekRow(monOf(d)))}}
  $('cgrid').replaceChildren(...cells);detail();ystats();
- $('clist').replaceChildren(...Object.keys({...HOL,...HALF}).filter(d=>d>='2027').sort().map(d=>{const r=el('button','','ev');r.type='button';r.append(el('b',HOL[d]||HALF[d]),el('small',long(d),'m'));r.onclick=()=>{cm=YM.indexOf(d.slice(0,7));csel=d;cal();scrollTo(0,200)};return r}))}
+ const G=[];Object.keys({...HOL,...HALF}).filter(d=>d>='2027').sort().forEach(d=>{const n=HOL[d]||HALF[d],l=G[G.length-1];if(l&&l.n==n&&addDays(l.b,1)==d)l.b=d;else G.push({a:d,b:d,n})});
+ $('clist').replaceChildren(...G.map(g=>{const r=el('button','','ev'+(HOL[g.a]?'':' hf'));r.type='button';const m=d=>FA[+d.slice(5,7)-1];
+  r.append(el('b',(g.a==g.b?fn(+g.a.slice(8)):fn(+g.a.slice(8))+' تا '+fn(+g.b.slice(8)))+' '+m(g.a)),el('small',g.n));r.onclick=()=>{cm=YM.indexOf(g.a.slice(0,7));csel=g.a;cal();scrollTo(0,200)};return r}))}
 $('cp1').onclick=()=>{cm=Math.max(0,cm-1);cal()};$('cn1').onclick=()=>{cm=Math.min(12,cm+1);cal()};
 // theme and date
 const mode=m=>{document.documentElement.dataset.theme=m;try{localStorage.setItem('liraMode',m)}catch(e){}};
@@ -361,19 +406,21 @@ $('memo').oninput=()=>{S.memo=$('memo').value;store()};
 const tm=n=>n?Math.round(n).toLocaleString('fa-IR')+' تومان':'—';
 function money(){const px=S.px||{},bal=S.tx.reduce((a,t)=>a+(t.t=='i'?t.a:-t.a),0)/100;
  $('pg').textContent=tm(px.gold);$('pl').textContent=tm(px.lira);$('pd').textContent=tm(px.usd);$('gv').textContent=tm((S.gold||0)*(px.gold||0));
+ $('uv').textContent=tm((S.usd||0)*(px.usd||0));$('all').textContent=tm((S.gold||0)*(px.gold||0)+(S.usd||0)*(px.usd||0)+Math.max(0,bal)*(px.lira||0));
  $('lv').textContent=px.lira?'ارزش مانده‌ی لیر شما: '+tm(bal*px.lira):'';
  $('pt').textContent=px.at?'آخرین قیمت: '+px.at:'هنوز قیمتی دریافت نشده.';
  $('info').replaceChildren(...[`تعداد تراکنش‌ها: ${S.tx.length}`,`کارهای باز: ${(S.todo||[]).filter(t=>!t.done).length}`,`طلا: ${S.gold||0} گرم`,location.protocol.startsWith('http')||location.href?.includes('android_asset')?'اطلاعات روی همین دستگاه ذخیره می‌شود.':'⚠️ برنامه از روی فایل باز شده و ممکن است اطلاعات بعد از بستن پاک شود. پشتیبان بگیرید.'].map(x=>el('div',x)))}
 const dec=v=>num(v||'0')/100;
 $('gr').oninput=()=>{const g=dec($('gr').value);if(g>=0){S.gold=g;store();money()}};
+$('usd').oninput=()=>{const v=dec($('usd').value);if(v>=0){S.usd=v;store();money()}};
 let last=0;
 async function prices(){if(Date.now()-last<60000)return;last=Date.now();$('pt').textContent='در حال دریافت قیمت…';
  try{const get=async k=>{const r=await fetch(`https://nerkh.jahankhahan.shop/calc?price=1000000&date=1404/07/15&series=${k}&format=json`);const v=+(await r.json()).rate_now;if(!(v>0))throw 0;return v};
   const [gold,lira,usd]=await Promise.all([get('gold'),get('lira'),get('dollar')]);S.px={gold,lira,usd,at:new Date().toLocaleString('fa-IR')};store();money()}
  catch(e){last=0;money();$('pt').textContent='قیمت آنلاین دریافت نشد. '+(S.px?.at?'قیمت ذخیره‌شده از '+S.px.at:'دستی وارد کنید.')}}
 $('ref').onclick=prices;
-$('mp').onclick=()=>{const g=dec($('mg').value),l=dec($('ml').value);S.px={usd:S.px?.usd,gold:g||S.px?.gold,lira:l||S.px?.lira,at:new Date().toLocaleString('fa-IR')+' (دستی)'};store();money()};
-function refresh(){merge();fillCats();draw();manage();lists();$('memo').value=S.memo||'';$('gr').value=S.gold||'';money()}
+$('mp').onclick=()=>{const g=dec($('mg').value),l=dec($('ml').value);S.px={usd:dec($('mu').value)||S.px?.usd,gold:g||S.px?.gold,lira:l||S.px?.lira,at:new Date().toLocaleString('fa-IR')+' (دستی)'};store();money()};
+function refresh(){merge();fillCats();draw();manage();lists();$('memo').value=S.memo||'';$('gr').value=S.gold||'';$('usd').value=S.usd||'';money()}
 const restore=text=>{try{const d=JSON.parse(text);if(!Array.isArray(d.tx))throw 0;S=d;store();refresh();$('bm').textContent='بازیابی شد ✅'}catch(e){$('bm').textContent='متن یا فایل پشتیبان معتبر نیست.'}};
 $('bk').onclick=()=>{const a=el('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='lira-backup.json';a.click()};
 $('cp').onclick=async()=>{$('bt').value=JSON.stringify(S);try{await navigator.clipboard.writeText($('bt').value);$('bm').textContent='کپی شد؛ جایی امن ذخیره کنید.'}catch(e){$('bt').select?.();$('bm').textContent='متن کادر را دستی کپی کنید.'}};
@@ -383,5 +430,60 @@ let sure=false;
 $('wipe').onclick=()=>{if(!sure){sure=true;$('wipe').textContent='مطمئنید؟ همه چیز پاک می‌شود؛ دوباره بزنید';return}sure=false;$('wipe').textContent='حذف کل اطلاعات';S={tx:[],bud:0,wb:{}};store();$('xw').value=$('xh').value=$('bt').value='';refresh()};
 try{navigator.storage?.persist?.()}catch(e){}
 if(location.href?.includes('android_asset')){$('bk').hidden=true;$('rs').parentElement.hidden=true}
-lists();$('memo').value=S.memo||'';$('gr').value=S.gold||'';money();
-</script></body></html>
+lists();$('memo').value=S.memo||'';$('gr').value=S.gold||'';$('usd').value=S.usd||'';money();
+document.addEventListener?.('visibilitychange',()=>{if(!document.hidden){draw();if(cur==8)cal()}});
+const byW=u=>u=='کیلو'||u=='گرم',kgs=i=>i.unit=='گرم'?i.qty/1000:i.qty;
+const lastP=(n,w=false)=>(S.prices?.[n]||[]).filter(x=>!!x.w==!!w).slice(-1)[0];
+const WEIGHED=/گوشت|مرغ|ماهی|کیما|میوه|سیب|موز|پرتقال|انگور|گوجه|خیار|پیاز|سبزی|هویج|بادمجان|فلفل|kıyma|et$|tavuk|balık|domates|patates|soğan|elma|muz|meyve/i;
+$('shn').oninput=()=>{if(WEIGHED.test($('shn').value)&&!/تخم/.test($('shn').value))$('shu').value='کیلو'};
+function room(){const d=ago(0),k=monOf(d),out=[];const w=weekCap(k);if(w)out.push(w-spentW(k));const m=S.caps?._food||0;if(m)out.push(m-monthSpent('_food',d.slice(0,7)));return out.length?Math.max(0,Math.min(...out)):null}
+const estOf=i=>{if(byW(i.unit)){const k=i.perKg??lastP(i.name,true)?.p;return k==null?null:Math.round(k*kgs(i))}return i.total??(lastP(i.name)?Math.round(lastP(i.name).p*i.qty):null)};
+function shopR(){const L=S.shop||[],P=S.prices||{},known=L.map(estOf).filter(x=>x!=null),est=known.reduce((a,b)=>a+b,0),unk=L.length-known.length,left=room();
+ const box=el('div','','tip');box.append(el('div','جمع تقریبی لیست','m'),el('div',tl(est),'big'),el('div',unk?`${unk} قلم هنوز قیمت ندارد.`:'','m'),el('b',left==null?'بودجه‌ی خوراک تعیین نشده است.':est>left?`⚠️ ${tl(est-left)} بیشتر از بودجه‌ی باقی‌مانده (${tl(left)}) است.`:`✅ در بودجه جا می‌شود؛ بعد از خرید ${tl(left-est)} می‌ماند.`));$('shsum').replaceChildren(box);
+ $('shlist').replaceChildren(...(L.length?L.map(i=>{const r=el('div','','shrow'+(i.got?' got':'')),ck=el('button',i.got?'✓':'','ck'),info=el('div',''),pr=el('input',''),x=el('button','✕','x'),w=byW(i.unit),lp=lastP(i.name,w),sumv=estOf(i);ck.type=x.type='button';ck.setAttribute('aria-label','برداشتم');x.setAttribute('aria-label','حذف');
+  info.append(el('b',`${i.name} · ${i.qty} ${i.unit||'عدد'}`),el('small',lp?`قبلاً ${w?'کیلویی ':''}${tl(lp.p)} (${lp.store})`:'اولین خرید','m'));if(w&&sumv!=null)info.append(el('small','مبلغ: '+tl(sumv)));pr.inputMode='decimal';pr.placeholder=w?'قیمت هر کیلو':'قیمت کل';pr.setAttribute('aria-label',pr.placeholder+' '+i.name);const cv=w?i.perKg:i.total;pr.value=cv!=null?cv/100:'';
+  pr.onchange=()=>{const v=num(pr.value);i[w?'perKg':'total']=v>0?v:undefined;store();shopR()};ck.onclick=()=>{i.got=!i.got;store();shopR()};x.onclick=()=>{S.shop=S.shop.filter(y=>y!==i);store();shopR()};r.append(ck,info,pr,x);return r}):[el('div','لیست خالی است.','m')]));
+ $('shdl').replaceChildren(...Object.keys(P).map(n=>{const o=el('option','');o.value=n;return o}));
+ const fav=Object.keys(P).filter(n=>!L.some(i=>i.name==n)).sort((a,b)=>P[b].length-P[a].length).slice(0,8);
+ chips($('shfav'),fav.map(n=>[n,'＋ '+n]),null,addItem);
+ $('shhist').replaceChildren(...(Object.keys(P).length?Object.entries(P).map(([n,h])=>{const a=h.at(-1),same=h.filter(y=>!!y.w==!!a.w),b=same.at(-2),pc=b?Math.round((a.p/b.p-1)*100):0,best=same.slice(-10).reduce((m,y)=>y.p<m.p?y:m),d=el('div','','shrow'),t=el('div','');
+  t.append(el('b',n+(a.w?' (کیلویی)':'')),el('small',`ارزان‌ترین: ${tl(best.p)} در ${best.store}`,'m'));const c=el('b',b?(pc>0?'▲ ':pc<0?'▼ ':'')+Math.abs(pc)+'٪':'—');c.style.color=pc>0?'var(--bad)':'';d.append(t,el('span',tl(a.p)),c);return d}):[el('div','بعد از اولین خرید، قیمت‌ها اینجا می‌مانند.','m')]))}
+function addItem(n){n=(n||'').trim();if(!n)return;const h=S.prices?.[n]?.at(-1);if(h&&!$('shn').value)$('shu').value=h.w?'کیلو':'عدد';const q=num($('shq').value||'1')/100;S.shop=[...(S.shop||[]),{id:Date.now(),name:n,qty:q>0?q:1,unit:$('shu').value||'عدد',got:false}];$('shn').value=$('shq').value='';$('shu').value='عدد';store();shopR()}
+$('shadd').onclick=()=>addItem($('shn').value);
+$('goshop').onclick=()=>tab(9);
+$('shbuy').onclick=()=>{const g=(S.shop||[]).filter(i=>i.got),say=t=>$('shmsg').textContent=t;
+ if(!g.length)return say('اول چیزهایی را که خریده‌اید تیک بزنید.');
+ if(g.some(i=>estOf(i)==null))return say('قیمت هر قلم تیک‌خورده را بنویسید.');
+ const total=g.reduce((a,i)=>a+estOf(i),0),left=room();
+ if(left!=null&&total>left)return say(`⛔ ثبت نشد: جمع ${tl(total)} است و از بودجه‌ی خوراک فقط ${tl(left)} باقی مانده.`);
+ const d=ago(0),h=new Date().toTimeString().slice(0,5),st=$('shst').value||'دیگر';S.prices=S.prices||{};
+ ['خوراک','تنقلات'].forEach((c,k)=>{const part=g.filter(i=>SNACK.test(i.name)==!!k);if(part.length)S.tx.push({id:Date.now()+k,t:'e',c,a:part.reduce((a,i)=>a+estOf(i),0),d,h,n:part.map(i=>i.name).join('، ')+' ('+st+')'})});
+ g.forEach(i=>{(S.prices[i.name]=S.prices[i.name]||[]).push({p:Math.round(estOf(i)/(byW(i.unit)?kgs(i):i.qty)),w:byW(i.unit),store:st,d})});
+ S.shop=S.shop.filter(i=>!i.got);store();draw();shopR();say(`✅ ${tl(total)} ثبت شد.`)};
+let oc=[];
+const trn=v=>num(v.replace(/\.(?=\d{3}[,.])/g,'').replace(/\s/g,''));
+function parseReceipt(text){const items=[];let pend=null,total=null;
+ for(const raw of text.split('\n')){const L=raw.trim(),U=L.toLocaleUpperCase('tr');if(!L)continue;
+  const q=U.match(/(\d+(?:[.,]\d+)?)\s*(KG|AD|ADET)?\s*[X×]\s*\*?(\d+[.,]\d{2})/);
+  if(q){pend={qty:parseFloat(q[1].replace(',','.')),w:q[2]=='KG',unit:trn(q[3])};if(!/[A-ZÇĞİÖŞÜ]{3}/.test(U.replace(q[0],'').replace('TL','')))continue}
+  const m=L.match(/\*?\s*(-?\d{1,3}(?:[.]\d{3})*\s?[.,]\s?\d{2})\s*(?:TL|₺)?\s*$/i);if(!m)continue;
+  if(/^\s*(GENEL )?TOPLAM/.test(U)){total=trn(m[1]);continue}
+  if(/TOPLAM|KDV|NAK[İI]T|KRED[İI]|KART|PARA ÜSTÜ|[İI]ND[İI]R[İI]M|TAR[İI]H|SAAT|F[İI]Ş NO|^-/.test(U)||m[1].startsWith('-'))continue;
+  const name=L.slice(0,m.index).replace(/%\s?\d+/g,'').replace(/[*#]+/g,'').trim().toLocaleLowerCase('tr'),price=trn(m[1]);
+  if(name.replace(/[^a-zçğıöşü]/g,'').length<2||!(price>0))continue;
+  items.push({name,price,q:pend,on:true});pend=null}
+ return{items,total}}
+function showOcr(text){const r=parseReceipt(text);oc=r.items;const sm=oc.reduce((a,i)=>a+i.price,0);
+ $('ocs').textContent=!oc.length?'قلمی پیدا نشد. عکس واضح‌تری بگیرید یا متن را دستی اصلاح کنید.':`${oc.length} قلم خوانده شد؛ نام و قیمت‌ها را بررسی کنید.`+(r.total!=null&&Math.abs(r.total-sm)>1?` ⚠️ جمع اقلام ${tl(sm)} است ولی روی رسید ${tl(r.total)}.`:'');
+ $('ocl').replaceChildren(...oc.map(i=>{const row=el('div','','shrow'),ck=el('input',''),nm=el('input',''),pr=el('input','');ck.type='checkbox';ck.checked=true;ck.style.width='22px';ck.onchange=()=>i.on=ck.checked;
+  nm.value=i.name;nm.dir='ltr';nm.style.cssText='flex:1;width:auto';nm.onchange=()=>i.name=nm.value.trim();pr.value=i.price/100;pr.inputMode='decimal';pr.onchange=()=>{const v=num(pr.value);if(v>0){i.price=v;i.q=null}};row.append(ck,nm,pr);return row}));
+ $('ocadd').hidden=!oc.length}
+$('ocp').onclick=()=>showOcr($('oct').value);
+$('ocadd').onclick=()=>{const add=oc.filter(i=>i.on&&i.name).map((i,k)=>i.q?.w?{id:Date.now()+k,name:i.name,qty:i.q.qty,unit:'کیلو',perKg:Math.round(i.price/i.q.qty),got:true}:{id:Date.now()+k,name:i.name,qty:i.q?.qty||1,unit:'عدد',total:i.price,got:true});
+ S.shop=[...(S.shop||[]),...add];store();oc=[];$('ocl').replaceChildren();$('ocadd').hidden=true;shopR();$('ocs').textContent='به لیست اضافه شد. حالا «ثبت خرید» را بزنید.'};
+const loadOcr=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)});
+$('ocf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('ocs').textContent='در حال خواندن رسید… بار اول ممکن است کمی طول بکشد.';
+ try{await loadOcr();const w=await Tesseract.createWorker('tur');const{data}=await w.recognize(f);await w.terminate();$('oct').value=data.text;showOcr(data.text)}catch(x){$('ocs').textContent='اسکن انجام نشد. اینترنت را بررسی کنید یا متن رسید را بچسبانید.'}e.target.value=''};
+</script><style>.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.hgrid button.ev{background:#e11d4826;border:1px solid #e11d4866;border-radius:12px;padding:6px 8px;margin:0;line-height:1.5;align-content:start}
+.hgrid .ev b{color:#f43f5e;font-size:13px}.hgrid .ev small{font-size:10px;color:var(--mute)}.hgrid .ev.hf{background:#fbbf2420;border-color:#fbbf2466}.hgrid .ev.hf b{color:#d99a0b}
+button.cd.we:not(.now){background:#e11d4824;color:var(--ink)}button.cd.hol:not(.now){background:#e11d488c;color:var(--ink)}button.cd.hol .al{opacity:.8}button.cd.hol:not(.now) i{background:var(--ink)}#cw .wk,#cw .wk small{color:#f87171}</style><style>.shrow{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.shrow>div{flex:1;display:grid}.shrow input{width:92px;flex:none;padding:8px}.shrow .ck{width:32px;height:32px}.shrow.got b{color:var(--a)}</style></body></html>
